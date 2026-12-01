@@ -1,0 +1,128 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "ESP: Fetch demo assets",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"tools/fetch-demo-assets.sh",
+				"--no-linux"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+				},
+			"problemMatcher": []
+		},
+		{
+			"label": "ESP: Build WASM",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"tools/wasm-build.sh"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+		},
+			"problemMatcher": []
+		},
+		{
+			"label": "ESP: Core platform tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tools/platform-config-test.mjs",
+				"tools/platform-runtime-test.mjs",
+				"tools/platform-input-test.mjs",
+				"tools/platform-view-test.mjs"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "ESP: Product platform tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tools/platform-*-test.mjs"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "ESP: Rust Clippy",
+			"type": "shell",
+			"command": "cargo",
+			"args": [
+				"clippy",
+				"--workspace",
+				"--all-targets",
+				"--",
+				"-D",
+				"warnings"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"group": "build",
+			"problemMatcher": "$rustc"
+		},
+		{
+			"label": "ESP: Rust tests",
+			"type": "shell",
+			"command": "cargo",
+			"args": [
+				"test",
+				"--release",
+				"--workspace",
+				"--",
+				"--include-ignored",
+				"--skip",
+				"external_"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}",
+				"env": {
+					"ESP32SIM_ROM_DIR": "${workspaceFolder}/roms"
+				}
+			},
+			"group": "test",
+			"problemMatcher": "$rustc"
+		},
+		{
+			"label": "ESP: Serve platform",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"-m",
+				"http.server",
+				"8080",
+				"--bind",
+				"127.0.0.1",
+				"--directory",
+				"${workspaceFolder}/web"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "custom",
+				"pattern": {
+					"regexp": "^$"
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": ".*",
+					"endsPattern": "Serving HTTP"
+				}
+			}
+		}
+	]
+}

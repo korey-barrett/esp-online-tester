@@ -1,0 +1,40 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"rust-analyzer.cargo.features": "all",
+		"rust-analyzer.check.command": "clippy",
+		"rust-analyzer.check.extraArgs": [
+			"--workspace",
+			"--all-targets",
+			"--",
+			"-D",
+			"warnings"
+		],
+		"rust-analyzer.rustfmt.rangeFormatting.enable": false,
+		"editor.formatOnSave": false,
+		"files.exclude": {
+			"target": true
+		},
+		"search.exclude": {
+			"target": true,
+			"output": true,
+			"roms": true,
+			"web/vendor": true
+		}
+	},
+	"extensions": {
+		"recommendations": [
+			"rust-lang.rust-analyzer",
+			"github.copilot",
+			"github.copilot-chat",
+			"github.vscode-pull-request-github",
+			"ms-python.python",
+			"ms-vscode.vscode-js-debug",
+			"ms-edgedevtools.vscode-edge-devtools"
+		]
+	}
+}
