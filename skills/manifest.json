@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"skills": [
+		{
+			"id": "esp-online-tester",
+			"name": "ESP Online Tester",
+			"skill": "esp-online-tester/SKILL.md",
+			"description": "Configure, operate and verify existing ESP32 product scenes through window.espTester or the iframe RPC.",
+			"references": [
+				"esp-online-tester/references/api.md",
+				"esp-online-tester/references/agent-workflows.md",
+				"esp-online-tester/references/configuration.md"
+			],
+			"entrypoint": "web/platform/index.html",
+			"workflow": "Establish capabilities and scene state, load and start firmware, send explicit inputs, wait for fresh firmware-specific output, capture observable serial/frame/peripheral evidence, and report limits."
+		},
+		{
+			"id": "esp-product-onboarding",
+			"name": "ESP Product Onboarding",
+			"skill": "esp-product-onboarding/SKILL.md",
+			"description": "Add or refresh sourced ESP32 products, accessories, 3D models, knowledge, firmware and watchlist entries.",
+			"references": [
+				"esp-product-onboarding/references/knowledge.md",
+				"esp-product-onboarding/references/model-verification.md",
+				"esp-product-onboarding/references/firmware.md"
+			],
+			"entrypoint": "AGENTS.md",
+			"workflow": "Read repository policy and existing entries, verify exact manufacturer/SKU/revision evidence, adapt models and catalog data, preserve support boundaries, validate schemas/tests/browser behavior, and report source hashes and limitations."
+		}
+	]
+}

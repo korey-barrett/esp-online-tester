@@ -92,6 +92,12 @@ async page => {
  assert(!/[\u4e00-\u9fff]/.test(await page.title()),'Guide title is translated');
  assert(!/[\u4e00-\u9fff]/.test(await page.locator('meta[name="description"]').getAttribute('content')),'Guide description is translated');
  assert(await page.locator('a[href="./skill/SKILL.md"]').count()===1&&await page.locator('a[href="./onboarding-skill/SKILL.md"]').count()===1,'Skill targets are unchanged');
+ assert(await page.locator('[data-skill-start="esp-online-tester"]').count()===1,'Runtime workflow start control exists');
+ assert(await page.locator('[data-skill-start="esp-product-onboarding"]').count()===1,'Onboarding workflow start control exists');
+ await page.locator('[data-skill-start="esp-online-tester"]').click();await settled();
+ assert(await page.locator('[data-skill-status="esp-online-tester"]').isVisible(),'Runtime workflow reports launch status');
+ await page.locator('[data-skill-start="esp-product-onboarding"]').click();await settled();
+ assert(await page.locator('[data-skill-status="esp-product-onboarding"]').isVisible(),'Onboarding workflow reports launch status');
  assert(await page.locator('a[href="https://github.com/zhuzhe1983"][rel="author"]').count()===1,'Author attribution is unchanged');
  await page.screenshot({path:'output/playwright/i18n-agents-en.png'});await page.setViewportSize({width:390,height:844});await settled();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'English guide fits narrow screens');

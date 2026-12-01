@@ -6,6 +6,7 @@ This fork is maintained by Zhu Zhe (zhuzhe1983) and builds on mikroverk/esp32sim
 
 ## Skills
 
+- [Harness-neutral skill manifest](https://zhuzhe1983.github.io/esp-online-tester/platform/skill-manifest.json): Machine-readable IDs, workflow entrypoints and reference paths for coding-agent integrations. The web guide copies the same activation prompts for an external agent; it does not control or install an agent harness.
 - [esp-online-tester](https://zhuzhe1983.github.io/esp-online-tester/platform/skill/SKILL.md): Configure scenes, load firmware, exercise inputs, verify serial/framebuffer output, record and replay interactions, and embed the workbench. Start here when developing or testing firmware for an existing supported product.
 - [esp-product-onboarding](https://zhuzhe1983.github.io/esp-online-tester/platform/onboarding-skill/SKILL.md): Add or update products, accessories, manufacturer CAD and photo textures, sourced hardware knowledge, firmware catalogs and verification evidence. Requires a repository checkout; contributions use pull requests.
 

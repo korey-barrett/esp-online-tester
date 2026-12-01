@@ -30,6 +30,35 @@ python3 -m http.server 8080 --directory web
 
 See the platform guide for remote firmware manifests, iframe integration, tests, and limitations. The original emulator interface remains available at `run.html`, and its demo gallery at `emulator.html`.
 
+## VS Code and coding-agent setup
+
+Open `esp-online-tester-fork.code-workspace` in VS Code. The repository provides Copilot instructions at
+`.github/copilot-instructions.md`, Rust and static-platform settings in `.vscode/`, and ready-made tasks
+for fetching assets, building WASM, running platform tests, running Rust checks and serving the site.
+Use **Terminal > Run Task** to run an `ESP:` task.
+
+The two repository skills are:
+
+- [esp-online-tester](skills/esp-online-tester/SKILL.md) for configuring and operating existing products
+  through `window.espTester` or the iframe bridge. It includes the
+  [API reference](skills/esp-online-tester/references/api.md) and
+  [agent workflow guide](skills/esp-online-tester/references/agent-workflows.md).
+- [esp-product-onboarding](skills/esp-product-onboarding/SKILL.md) for adding or refreshing products,
+  accessories, models, firmware metadata and source evidence. It includes
+  [model verification](skills/esp-product-onboarding/references/model-verification.md) and
+  [firmware guidance](skills/esp-product-onboarding/references/firmware.md).
+
+Skills are repository documentation, not an automatically installed MCP server or a separate emulator.
+Read the selected `SKILL.md` and its references in the checkout or agent environment. Installing the
+full skill directory is optional and follows the host agent's own skill mechanism. No skill file by itself
+starts or proves firmware execution; use serial output, a real framebuffer or another observable result.
+
+For machine-readable discovery, use `skills/manifest.json`. The web agent guide exposes a
+**Start workflow** action that copies a complete harness-neutral activation prompt. The static site
+cannot control or install an external coding-agent process; paste the prompt into an agent that can
+read the repository and browser/runtime API, or use the manifest to integrate the skill into a host
+that already provides skill discovery.
+
 ---
 
 ## Upstream emulator documentation

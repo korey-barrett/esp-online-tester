@@ -9,6 +9,25 @@ Use the running platform at `web/platform/index.html` (workbench) or `web/platfo
 
 Read [the API reference](references/api.md) for commands and [configuration and catalogs](references/configuration.md) when constructing scenes or adding products/accessories/firmware.
 
+## Harness-neutral activation
+
+This workflow is Markdown and URL based, with no vendor-specific launcher or
+MCP dependency. Any coding agent can start it with this prompt:
+
+> Start the `esp-online-tester` skill workflow. Read
+> `skills/esp-online-tester/SKILL.md` and, as needed,
+> `references/api.md`, `references/agent-workflows.md`, and
+> `references/configuration.md`. Establish the current product scene,
+> capabilities and firmware state through `window.espTester` or the iframe RPC.
+> Load and start only the requested or selected firmware, register fresh waits
+> before inputs, and verify actual serial, framebuffer or peripheral output.
+> Preserve support boundaries and do not report queued input or visual preview
+> as firmware execution.
+
+Start from a browser automation environment when the task requires runtime
+control, or from a repository test adapter for Node tests. Do not assume a
+dedicated server or localhost MCP endpoint exists.
+
 ## Choose the agent workflow
 
 The implemented entry points are `window.espTester` and the origin-bound iframe RPC, not a dedicated MCP server. Read [agent workflows and audio/network boundaries](references/agent-workflows.md) for unattended tests, failure diagnosis, SoftAP provisioning and streaming integration.
